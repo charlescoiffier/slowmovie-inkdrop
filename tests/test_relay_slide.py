@@ -81,14 +81,14 @@ def test_a_pipiquant_slide_without_title(tmp_path):
     assert r.status_code == 200 and r.headers["x-slide-caption"] == "" and r.headers["x-slide-caption-size"] == "0"
 
 
-@pytest.mark.parametrize("pick,expected", [("lo", (1, 1)), ("hi", (200, 359))])
+@pytest.mark.parametrize("pick,expected", [("lo", (1, 1)), ("hi", (30, 359))])
 def test_slide_draw_bounds_are_inclusive(tmp_path, pick, expected):
     rng = Extreme(pick)
     client, world = make(tmp_path, rng=rng)
     assert slide(client, {"source": "pipiquant", "title": True}).status_code == 200
     q = query(world.pi_calls[0])
     assert (int(q["decimales"]), int(q["angle"])) == expected
-    assert rng.calls == [(1, 200), (1, 359)]
+    assert rng.calls == [(1, 30), (1, 359)]
 
 
 def test_pipiquant_is_unavailable_without_a_key_or_when_the_service_is_saturated(tmp_path):
@@ -186,7 +186,7 @@ def test_the_last_slide_is_kept_for_the_mode_card(tmp_path):
     client, _ = make(tmp_path, rng=Extreme("hi"))
     slide(client, {"source": "pipiquant", "title": True})
     details, thumbnail, _ = Store(tmp_path).current_slide("pipiquant")
-    assert details == {"decimals": 200, "angle": 359} and thumbnail[:2] == b"\xff\xd8"
+    assert details == {"decimals": 30, "angle": 359} and thumbnail[:2] == b"\xff\xd8"
     assert Image.open(io.BytesIO(thumbnail)).size[0] <= 320
     slide(client, {"source": "photos", "album_url": LONG})
     details, thumbnail, _ = Store(tmp_path).current_slide("photos")

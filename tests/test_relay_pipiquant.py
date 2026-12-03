@@ -80,7 +80,7 @@ def test_the_legend_travels_as_the_caption(tmp_path):
     image_id = draw(client).json()["id"]
     (item,) = client.get("/api/device/pending", headers=DEVICE).json()
     assert item["id"] == image_id
-    assert item["caption"] == "π-piquant • 1 = 359° • 200 décimales"
+    assert item["caption"] == "π-piquant • 1 = 359° • 30 décimales"
     assert item["caption_size"] == 14
     client2, _ = make(tmp_path / "b", rng=Extreme("lo"))
     draw(client2)
@@ -128,14 +128,14 @@ class Extreme:
         return lo if self.pick == "lo" else hi
 
 
-@pytest.mark.parametrize("pick,expected", [("lo", (1, 1)), ("hi", (200, 359))])
+@pytest.mark.parametrize("pick,expected", [("lo", (1, 1)), ("hi", (30, 359))])
 def test_the_bounds_are_inclusive(tmp_path, pick, expected):
     rng = Extreme(pick)
     client, api = make(tmp_path, rng=rng)
     assert draw(client).status_code == 202
     q = query(api.calls[0])
     assert (int(q["decimales"]), int(q["angle"])) == expected
-    assert rng.calls == [(1, 200), (1, 359)]
+    assert rng.calls == [(1, 30), (1, 359)]
 
 
 def test_many_draws_stay_in_range_and_vary(tmp_path):
@@ -144,8 +144,8 @@ def test_many_draws_stay_in_range_and_vary(tmp_path):
         assert draw(client).status_code == 202
         client.clock.t += 4000      # hors de la fenêtre de limitation des envois
     values = [(int(query(c)["decimales"]), int(query(c)["angle"])) for c in api.calls]
-    assert all(1 <= d <= 200 and 1 <= a <= 359 for d, a in values)
-    assert len({d for d, _ in values}) > 50 and len({a for _, a in values}) > 100
+    assert all(1 <= d <= 30 and 1 <= a <= 359 for d, a in values)
+    assert len({d for d, _ in values}) > 20 and len({a for _, a in values}) > 100
 
 
 def test_the_default_rng_is_not_a_fixed_sequence(tmp_path):

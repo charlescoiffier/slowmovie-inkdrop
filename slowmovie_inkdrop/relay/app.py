@@ -34,7 +34,7 @@ from .store import Store
 log = logging.getLogger("slowmovie.relay")
 _ID = re.compile(r"[0-9a-f]{32}")
 _STATUS_FOR_CODE = {"too_large": 413, "format": 415, "corrupt": 422}
-PIPIQUANT_DECIMALS = (1, 200)
+PIPIQUANT_DECIMALS = (1, 30)
 PIPIQUANT_ANGLES = (1, 359)
 def draft_problem(changes: dict) -> str | None:
     """Les contrôles du Pi appliqués avant de garder un brouillon : un brouillon refusé bloquerait l'activation."""

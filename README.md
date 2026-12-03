@@ -7,7 +7,7 @@ Raspberry Pi) avec quatre apports :
 
 1. **Trois modes de défilement**, un seul actif à la fois, choisis depuis la passerelle :
    - **SlowMovie** : le film, image après image, comme l'amont ;
-   - **π-piquants** : un dessin tiré au hasard d'après les décimales de π (1 à 200 décimales, angle de 1° à 359°),
+   - **π-piquants** : un dessin tiré au hasard d'après les décimales de π (1 à 30 décimales, angle de 1° à 359°),
      produit par le service [pi-piquant](https://github.com/charlescoiffier/pi-piquant), renouvelé à intervalle régulier ;
    - **Photos** : une photo tirée au hasard dans un album Google Photos (lien de partage, méthode non officielle),
      renouvelée à intervalle régulier.

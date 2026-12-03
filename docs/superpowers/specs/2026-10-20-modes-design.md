@@ -48,7 +48,7 @@ Le Pi n'ouvre toujours aucun port et reste la source de vérité de ses réglage
 
 ## 6. π-piquants au hasard
 
-Même tirage que l'onglet d'envoi : 1 à 200 décimales de π et un angle entier de 1° à 359°, via l'API du service π-piquant (clé déjà configurée, `SLOWMOVIE_RELAY_PIPIQUANT_API_KEY`), autres paramètres du dessin à leurs valeurs de base, image de 800 px sans légende dessinée par le service. La légende « π-piquant • 1 = 214° • 87 décimales » est écrite par le Pi si `pipiquant_title` est vrai. **Corps 14 px** pour les légendes de π-piquant, y compris pour « Envoyer un π-piquant » ; les légendes des images envoyées gardent le corps actuel (20 px). La marge basse `caption_margin` s'applique aux deux. Sans clé configurée, le mode π-piquants est indisponible (grisé), comme l'onglet d'envoi aujourd'hui.
+Même tirage que l'onglet d'envoi : 1 à 30 décimales (limite ramenée de 200 à 30 le 2026-12-03) de π et un angle entier de 1° à 359°, via l'API du service π-piquant (clé déjà configurée, `SLOWMOVIE_RELAY_PIPIQUANT_API_KEY`), autres paramètres du dessin à leurs valeurs de base, image de 800 px sans légende dessinée par le service. La légende « π-piquant • 1 = 214° • 87 décimales » est écrite par le Pi si `pipiquant_title` est vrai. **Corps 14 px** pour les légendes de π-piquant, y compris pour « Envoyer un π-piquant » ; les légendes des images envoyées gardent le corps actuel (20 px). La marge basse `caption_margin` s'applique aux deux. Sans clé configurée, le mode π-piquants est indisponible (grisé), comme l'onglet d'envoi aujourd'hui.
 
 ## 7. Interface (maquette A, validée)
 

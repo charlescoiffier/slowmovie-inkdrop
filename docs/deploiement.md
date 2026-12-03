@@ -199,7 +199,7 @@ d'un album Google Photos. Les envois ponctuels (image, π-piquant) fonctionnent 
 - **Mot de passe administrateur** (bouton ⚙ de chaque mode) : tous les réglages du mode, dont le rythme libre (120 s à 24 h)
   et, pour Photos, le **lien de partage de l'album** (`https://photos.app.goo.gl/…`). Le lien est un secret : il n'est ni
   affiché, ni journalisé, ni renvoyé par le Pi ; la passerelle l'efface de son historique dès que le Pi a appliqué le réglage.
-- **π-piquants** : tirage de 1 à 200 décimales de π et d'un angle entier de 1° à 359°, image de 800 px demandée au service
+- **π-piquants** : tirage de 1 à 30 décimales de π et d'un angle entier de 1° à 359°, image de 800 px demandée au service
   [pi-piquant](https://github.com/charlescoiffier/pi-piquant) ; légende « π-piquant • 1 = 214° • 87 décimales » écrite par le
   Pi (14 px, avec la marge basse `caption_margin`). Il faut la clé du service, voir plus bas.
 - **Photos** : la passerelle lit la page publique de l'album (méthode **non officielle** : elle peut cesser de fonctionner si
